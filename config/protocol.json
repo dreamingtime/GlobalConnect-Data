@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "product": "GlobalConnect",
+  "directory_version": "0.5.0",
+  "minecraft": {
+    "edition": "Java",
+    "version": "1.20.1",
+    "mod_loader": "Forge"
+  },
+  "description": "Public player and room directory metadata. Never store private keys, access tokens, passwords, or private IP addresses here."
+}
