@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "product": "GlobalConnect",
+  "directory_version": "0.5.0",
+  "directory": {
+    "players_index": "https://raw.githubusercontent.com/dreamingtime/GlobalConnect-Data/main/players/index.json",
+    "rooms_index": "https://raw.githubusercontent.com/dreamingtime/GlobalConnect-Data/main/rooms/index.json",
+    "revocations_index": "https://raw.githubusercontent.com/dreamingtime/GlobalConnect-Data/main/revocations/index.json"
+  },
+  "publishing": {
+    "enabled": false,
+    "api_base_url": null,
+    "note": "Publishing is disabled until a trusted write API is configured. Never embed GitHub tokens in the mod."
+  },
+  "presence": {
+    "heartbeat_interval_seconds": 60,
+    "stale_after_seconds": 180,
+    "note": "Static GitHub directory data is not real-time presence."
+  },
+  "networking": {
+    "direct_connect_enabled": false,
+    "relay_enabled": false,
+    "note": "P2P and relay services must be configured and tested separately."
+  }
+}
