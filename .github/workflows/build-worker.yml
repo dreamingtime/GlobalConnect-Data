@@ -1,0 +1,39 @@
+name: Build GlobalConnect Worker
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - worker-build
+    paths:
+      - "cloudflare-worker/**"
+      - ".github/workflows/build-worker.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: cloudflare-worker/package-lock.json
+      - name: Install dependencies
+        working-directory: cloudflare-worker
+        run: npm install
+      - name: Bundle Worker with esbuild
+        working-directory: cloudflare-worker
+        run: npx esbuild src.js --bundle --platform=browser --format=esm --target=es2022 --outfile=dist/worker.js
+      - name: Upload bundled artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: globalconnect-worker-bundle
+          path: cloudflare-worker/dist/worker.js
+          if-no-files-found: error
+          retention-days: 14
